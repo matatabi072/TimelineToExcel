@@ -1,0 +1,20 @@
+[package]
+name = "timeline_to_excel"
+version = "1.0.0"
+edition = "2021"
+description = "Convert Google Maps Timeline JSON to Excel (Rust, single .exe)"
+
+[[bin]]
+name = "TimelineToExcel"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = { version = "1", default-features = false, features = ["std"] }
+rust_xlsxwriter = { version = "0.79", default-features = false, features = ["zlib"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
